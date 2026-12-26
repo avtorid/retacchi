@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Roboto";
+  src: url("./assets/fonts/roboto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Retacchi JP";
+  src: url("./assets/fonts/retacchi-brand.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+30BF, U+30C1, U+30C3, U+30EC;
+}
+
+/* Retacchi's red and warm white, with a graphite counterpart for night editing. */
+:root {
+  color-scheme: light;
+  --canvas: #fbfdfc;
+  --well: #f3f5f5;
+  --field: #ffffff;
+  --line: #e2e6e6;
+  --control: #858e93;
+  --ink: #251e23;
+  --soft: #59545b;
+  --accent: #d7131a;
+  --accent-strong: #bd1116;
+  --tint: #fff0f1;
+  --on-accent: #ffffff;
+  --brand: #e4161b;
+  --good: #4b6f3c;
+  --warn: #8a5a12;
+  --bad: #bd1116;
+}
+
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --canvas: #211b20;
+  --well: #2b2329;
+  --field: #30272e;
+  --line: #493c45;
+  --control: #8f7e89;
+  --ink: #fbfdfc;
+  --soft: #d0c2ca;
+  --accent: #ff7479;
+  --accent-strong: #ff9a9e;
+  --tint: #48282e;
+  --on-accent: #211b20;
+  --brand: #e4161b;
+  --good: #a3be8c;
+  --warn: #ebcb8b;
+  --bad: #ff8589;
+}
+
+@theme {
+  /* Where the editor and the output move side by side. */
+  --breakpoint-split: 50rem;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-well: var(--well);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-tint: var(--tint);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Plus Jakarta Sans", "Roboto", system-ui, sans-serif;
+  --font-brand: "Plus Jakarta Sans", "Retacchi JP", "Roboto", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 4px for surfaces and fields, 8px for buttons. */
+  --radius-surface: 4px;
+  --radius-button: 8px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  label {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* The transparency grid every image editor uses. Fixed colors, so it reads the same in both themes. */
+  .checker {
+    --a: #ffffff;
+    --b: #e8ebeb;
+    background-color: var(--a);
+    background-image: conic-gradient(var(--b) 25%, transparent 0 50%, var(--b) 0 75%, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  .checker[data-tone="dark"] {
+    --a: #2b2329;
+    --b: #211b20;
+  }
+
+  /* Sliders */
+  .range {
+    --thumb: 16px;
+    appearance: none;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      var(--accent) calc(var(--v) * (100% - var(--thumb)) + var(--thumb) / 2),
+      var(--line) 0
+    );
+  }
+
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .range::-moz-range-progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: calc(2px - var(--thumb) / 2);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--canvas);
+  }
+
+  .range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--canvas);
+  }
+
+  .range:hover::-webkit-slider-thumb {
+    background: var(--tint);
+  }
+
+  .range:focus-visible {
+    outline: none;
+  }
+
+  .range:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .range:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .range:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .range.hue::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #f00, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00);
+  }
+
+  .range.hue::-moz-range-track {
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #f00, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00);
+  }
+
+  .range.hue::-moz-range-progress {
+    background: transparent;
+  }
+
+  .range.hue::-webkit-slider-thumb {
+    margin-top: calc(6px - var(--thumb) / 2);
+    border-color: #2e3440;
+    background: #ffffff;
+  }
+
+  .range.hue::-moz-range-thumb {
+    border-color: #2e3440;
+    background: #ffffff;
+  }
+}
+
+/* The pinned preview must not hide whatever has keyboard focus below it. */
+@media (width < 50rem) {
+  .tool :is(button, input, [tabindex]) {
+    scroll-margin: calc(min(24svh, 220px) + 5rem) 0 1rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .range {
+    --thumb: 22px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
