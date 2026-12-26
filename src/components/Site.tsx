@@ -167,7 +167,7 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p className="text-soft">Runs in your browser. Logos are never uploaded.</p>
+        <p className="text-soft">&copy; {new Date().getFullYear()} Retacchi | By <a href="https://avtorid.github.io" className={linkStyle} target="_blank" rel="noopener noreferrer">AvtorID</a> Community</p>
       </div>
     </footer>
   );
