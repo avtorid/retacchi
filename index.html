@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logo Background Adder | Online PNG Maker</title>
+    <meta
+      name="description"
+      content="Add a solid color or gradient background to a transparent PNG logo. See the result instantly, then download a PNG, JPG, or WebP. Runs entirely in your browser."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3CclipPath id='c'%3E%3Crect width='24' height='24' rx='5'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%238994A8' d='M0 0h12v24H0z'/%3E%3Cpath fill='%232E3440' d='M0 0h6v6H0zM6 6h6v6H6zM0 12h6v6H0zM6 18h6v6H6z'/%3E%3Cpath fill='%23E05745' d='M12 0h12v24H12z'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <script>
+      // Apply the saved theme before the first paint.
+      try {
+        if (localStorage.getItem("opm-theme") === "graphite") document.documentElement.dataset.theme = "graphite";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
