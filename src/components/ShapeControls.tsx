@@ -46,7 +46,7 @@ export function ShapeControls({ settings, logo, onChange, className }: ShapeCont
           checked={settings.trim && hasEmptyEdges}
           disabled={!hasEmptyEdges}
           onChange={(e) => onChange({ trim: e.target.checked })}
-          className="mt-px size-[18px] shrink-0 accent-blue"
+          className="mt-px size-[18px] shrink-0 accent-accent"
         />
         <span>
           <span className={cn(!hasEmptyEdges && "text-soft")}>Trim empty edges first</span>

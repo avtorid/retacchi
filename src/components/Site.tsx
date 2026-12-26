@@ -1,6 +1,8 @@
-import { useId, useState, type MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { Contrast, Menu, X } from "lucide-react";
+import retacchiMark from "../assets/images/retacchi-mark.svg?inline";
 import type { Theme } from "../hooks";
+import { BRAND_LOGO_URL, BRAND_NAME } from "../lib/brand";
 import { canSaveWebp } from "../lib/render";
 import { TOOL_GROUPS, type Tool } from "../lib/tools";
 import { cn } from "../utils/cn";
@@ -13,36 +15,29 @@ const LINKS = [
   { href: "#questions", label: "Questions" },
 ];
 
-const linkStyle = "rounded-surface text-blue underline-offset-2 hover:text-blue-strong hover:underline";
+const linkStyle = "rounded-surface text-accent underline-offset-2 hover:text-accent-strong hover:underline";
 
 /* ---------- Brand ---------- */
 
-/** Half transparency grid, half filled: what the tool does, at 24 pixels. */
-function BrandMark() {
-  const clip = useId();
-  return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden className="shrink-0">
-      <clipPath id={clip}>
-        <rect width="24" height="24" rx="5" />
-      </clipPath>
-      <g clipPath={`url(#${clip})`}>
-        <path className="fill-control" d="M0 0h12v24H0z" />
-        <path className="fill-ink" d="M0 0h6v6H0zM6 6h6v6H6zM0 12h6v6H0zM6 18h6v6H6z" />
-        <path className="fill-coral" d="M12 0h12v24H12z" />
-      </g>
-    </svg>
-  );
-}
-
-function Brand() {
+function Brand({ full = false }: { full?: boolean }) {
   return (
     <a
       href="#/add-logo-background"
+      aria-label={BRAND_NAME}
       onClick={() => window.scrollTo({ top: 0 })}
-      className="flex items-center gap-2.5 rounded-surface font-head text-[17px] font-bold text-ink"
+      className="group flex w-fit shrink-0 items-center gap-2 rounded-surface text-ink transition-colors hover:text-accent sm:gap-2.5"
     >
-      <BrandMark />
-      <span className="whitespace-nowrap">Online PNG Maker</span>
+      <img
+        src={full ? BRAND_LOGO_URL : retacchiMark}
+        alt=""
+        width={full ? 120 : 36}
+        height={full ? 40 : 36}
+        draggable={false}
+        className={cn("shrink-0 object-contain", full ? "h-10 w-[120px]" : "size-9")}
+      />
+      <span className={cn(full ? "sr-only" : "whitespace-nowrap font-brand text-[15px] font-bold tracking-[-0.025em] sm:text-[17px]")}>
+        {BRAND_NAME}
+      </span>
     </a>
   );
 }
@@ -61,7 +56,7 @@ export function Header({ theme, onTheme }: HeaderProps) {
     "flex size-10 items-center justify-center rounded-button text-soft hover:bg-well hover:text-ink pointer-coarse:size-11";
 
   return (
-    <header className="border-b border-line">
+    <header className="border-t-[3px] border-t-brand border-b border-line">
       <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
         <Brand />
         <nav aria-label="Main" className="ml-auto hidden gap-5 text-[15px] whitespace-nowrap split:flex lg:gap-6">
@@ -164,7 +159,7 @@ export function Footer() {
   return (
     <footer className="mt-14 border-t border-line">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-4 py-6 text-sm sm:px-6 md:flex-row md:items-center md:justify-between">
-        <Brand />
+        <Brand full />
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className={linkStyle}>

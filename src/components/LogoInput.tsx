@@ -45,7 +45,7 @@ export function LogoInput({ logo, busy, error, onFile, onSample, className }: Lo
           onClick={browse}
           aria-label="Choose a logo file"
           data-tone={logo?.checker}
-          className="checker flex h-[124px] w-[46%] shrink-0 items-center justify-center rounded-surface border border-line p-3.5 transition-colors hover:border-blue"
+          className="checker flex h-[124px] w-[46%] shrink-0 items-center justify-center rounded-surface border border-line p-3.5 transition-colors hover:border-accent"
         >
           {logo && <img src={logo.url} alt="" draggable={false} className="max-h-full max-w-full object-contain" />}
         </button>
@@ -82,8 +82,8 @@ export function LogoInput({ logo, busy, error, onFile, onSample, className }: Lo
         </p>
       )}
 
-      <div className="mt-3 flex items-center gap-2">
-        <span className="mr-1 text-sm whitespace-nowrap text-soft">Or try a sample</span>
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span className="mr-1 w-full text-sm whitespace-nowrap text-soft sm:w-auto">Or try a sample</span>
         {SAMPLES.map((s) => {
           const current = logo?.isSample && logo.name === s.file;
           return (
@@ -96,8 +96,8 @@ export function LogoInput({ logo, busy, error, onFile, onSample, className }: Lo
               onClick={() => onSample(s)}
               data-tone={s.id === "moraine" ? "light" : "dark"}
               className={cn(
-                "checker flex h-9 w-14 min-w-0 items-center justify-center rounded-surface border border-line [background-size:8px_8px] hover:border-blue pointer-coarse:h-11",
-                current && "border-blue ring-1 ring-blue",
+                "checker flex h-9 w-12 shrink-0 items-center justify-center rounded-surface border border-line [background-size:8px_8px] hover:border-accent sm:w-14 pointer-coarse:h-11",
+                current && "border-accent ring-1 ring-accent",
               )}
             >
               <img src={svgUrl(s.svg)} alt="" draggable={false} className="max-h-6 max-w-[78%] object-contain" />

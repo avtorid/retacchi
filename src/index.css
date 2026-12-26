@@ -16,48 +16,52 @@
   font-display: swap;
 }
 
-/*
- * Graphite Nord, in two looks that share one palette.
- * Light:    white canvas, Polar Night ink, Snow Storm lines, Frost blue for actions.
- * Graphite: Polar Night surfaces, Snow Storm text, brighter Frost for actions.
- * Coral is the brand accent only. It never marks something clickable.
- */
+@font-face {
+  font-family: "Retacchi JP";
+  src: url("./assets/fonts/retacchi-brand.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+30BF, U+30C1, U+30C3, U+30EC;
+}
+
+/* Retacchi's red and warm white, with a graphite counterpart for night editing. */
 :root {
   color-scheme: light;
-  --canvas: #ffffff;
-  --well: #eef1f6;
+  --canvas: #fbfdfc;
+  --well: #f3f5f5;
   --field: #ffffff;
-  --line: #d8dee9;
-  --control: #8994a8;
-  --ink: #2e3440;
-  --soft: #4c566a;
-  --blue: #4f74a3;
-  --blue-strong: #3d5f8a;
-  --tint: #e8eef6;
-  --on-blue: #ffffff;
-  --coral: #e05745;
+  --line: #e2e6e6;
+  --control: #858e93;
+  --ink: #251e23;
+  --soft: #59545b;
+  --accent: #d7131a;
+  --accent-strong: #bd1116;
+  --tint: #fff0f1;
+  --on-accent: #ffffff;
+  --brand: #e4161b;
   --good: #4b6f3c;
   --warn: #8a5a12;
-  --bad: #b23b2c;
+  --bad: #bd1116;
 }
 
 [data-theme="graphite"] {
   color-scheme: dark;
-  --canvas: #2e3440;
-  --well: #262b35;
-  --field: #3b4252;
-  --line: #434c5e;
-  --control: #7b88a1;
-  --ink: #eceff4;
-  --soft: #b9c3d3;
-  --blue: #88c0d0;
-  --blue-strong: #a6d3df;
-  --tint: #3a4c5a;
-  --on-blue: #2e3440;
-  --coral: #ea7464;
+  --canvas: #211b20;
+  --well: #2b2329;
+  --field: #30272e;
+  --line: #493c45;
+  --control: #8f7e89;
+  --ink: #fbfdfc;
+  --soft: #d0c2ca;
+  --accent: #ff7479;
+  --accent-strong: #ff9a9e;
+  --tint: #48282e;
+  --on-accent: #211b20;
+  --brand: #e4161b;
   --good: #a3be8c;
   --warn: #ebcb8b;
-  --bad: #f0958a;
+  --bad: #ff8589;
 }
 
 @theme {
@@ -73,17 +77,18 @@
   --color-control: var(--control);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
-  --color-blue: var(--blue);
-  --color-blue-strong: var(--blue-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-tint: var(--tint);
-  --color-on-blue: var(--on-blue);
-  --color-coral: var(--coral);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
 
   --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: "Plus Jakarta Sans", "Roboto", system-ui, sans-serif;
+  --font-brand: "Plus Jakarta Sans", "Retacchi JP", "Roboto", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 4px for surfaces and fields, 8px for buttons. */
@@ -127,13 +132,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--blue);
-    color: var(--on-blue);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   input[type="number"] {
@@ -152,15 +157,15 @@
   /* The transparency grid every image editor uses. Fixed colors, so it reads the same in both themes. */
   .checker {
     --a: #ffffff;
-    --b: #e5e9f0;
+    --b: #e8ebeb;
     background-color: var(--a);
     background-image: conic-gradient(var(--b) 25%, transparent 0 50%, var(--b) 0 75%, transparent 0);
     background-size: 16px 16px;
   }
 
   .checker[data-tone="dark"] {
-    --a: #4c566a;
-    --b: #434c5e;
+    --a: #2b2329;
+    --b: #211b20;
   }
 
   /* Sliders */
@@ -179,7 +184,7 @@
     border-radius: 2px;
     background: linear-gradient(
       to right,
-      var(--blue) calc(var(--v) * (100% - var(--thumb)) + var(--thumb) / 2),
+      var(--accent) calc(var(--v) * (100% - var(--thumb)) + var(--thumb) / 2),
       var(--line) 0
     );
   }
@@ -193,7 +198,7 @@
   .range::-moz-range-progress {
     height: 4px;
     border-radius: 2px;
-    background: var(--blue);
+    background: var(--accent);
   }
 
   .range::-webkit-slider-thumb {
@@ -201,7 +206,7 @@
     width: var(--thumb);
     height: var(--thumb);
     margin-top: calc(2px - var(--thumb) / 2);
-    border: 2px solid var(--blue);
+    border: 2px solid var(--accent);
     border-radius: 50%;
     background: var(--canvas);
   }
@@ -210,7 +215,7 @@
     box-sizing: border-box;
     width: var(--thumb);
     height: var(--thumb);
-    border: 2px solid var(--blue);
+    border: 2px solid var(--accent);
     border-radius: 50%;
     background: var(--canvas);
   }
@@ -224,12 +229,12 @@
   }
 
   .range:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   .range:focus-visible::-moz-range-thumb {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 

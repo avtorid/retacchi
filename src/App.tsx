@@ -9,6 +9,7 @@ import { Footer, Header, ToolList } from "./components/Site";
 import { IconButton, TextButton } from "./components/ui";
 import { initialTool, useFileDrop, useTheme, useToolRoute } from "./hooks";
 import { useHistory } from "./hooks/useHistory";
+import { BRAND_NAME } from "./lib/brand";
 import { loadLogo, loadSample, LogoError, type Logo } from "./lib/logo";
 import { canSaveWebp } from "./lib/render";
 import { sampleById, type Sample } from "./lib/samples";
@@ -64,7 +65,8 @@ export default function App() {
   }, [logo]);
 
   useEffect(() => {
-    document.title = `${tool.name} | Online PNG Maker`;
+    document.title = `${tool.name} | ${BRAND_NAME}`;
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
   }, [tool]);
 
   const toTop = () => window.scrollTo({ top: 0 });
@@ -161,7 +163,7 @@ export default function App() {
 
       {dropping && (
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-canvas/85 p-4">
-          <p className="rounded-surface border-2 border-dashed border-blue bg-canvas px-10 py-8 font-head text-[22px] font-bold">
+          <p className="rounded-surface border-2 border-dashed border-accent bg-canvas px-10 py-8 font-head text-[22px] font-bold">
             Drop your logo anywhere
           </p>
         </div>

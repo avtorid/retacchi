@@ -5,8 +5,8 @@ import { cn } from "../utils/cn";
 /* ---------- Buttons ---------- */
 
 const buttonStyles = {
-  primary: "bg-blue text-on-blue border-blue hover:bg-blue-strong hover:border-blue-strong",
-  secondary: "border-blue text-blue hover:bg-tint hover:text-blue-strong",
+  primary: "bg-accent text-on-accent border-accent hover:bg-accent-strong hover:border-accent-strong",
+  secondary: "border-accent text-accent hover:bg-tint hover:text-accent-strong",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -32,7 +32,7 @@ export function TextButton({ className, ...props }: ButtonHTMLAttributes<HTMLBut
     <button
       type="button"
       className={cn(
-        "inline-flex min-h-7 items-center gap-1 rounded-surface text-sm text-blue underline-offset-2 hover:text-blue-strong hover:underline disabled:text-soft disabled:no-underline disabled:opacity-60",
+        "inline-flex min-h-7 items-center gap-1 rounded-surface text-sm text-accent underline-offset-2 hover:text-accent-strong hover:underline disabled:text-soft disabled:no-underline disabled:opacity-60",
         className,
       )}
       {...props}
@@ -101,7 +101,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
         <label
           key={o.value}
           className={cn(
-            "relative flex items-center justify-center gap-1.5 border border-control text-sm whitespace-nowrap text-soft transition-colors select-none hover:text-ink has-checked:z-10 has-checked:border-blue has-checked:bg-tint has-checked:font-medium has-checked:text-blue-strong has-focus-visible:z-20 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue",
+            "relative flex items-center justify-center gap-1.5 border border-control text-sm whitespace-nowrap text-soft transition-colors select-none hover:text-ink has-checked:z-10 has-checked:border-accent has-checked:bg-tint has-checked:font-medium has-checked:text-accent-strong has-focus-visible:z-20 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
             size === "md" ? "h-9 px-3 pointer-coarse:h-11 @max-[389px]:px-1" : "h-8 px-2.5 pointer-coarse:h-10",
             i > 0 && "-ml-px",
             i === 0 && "rounded-l-button",
@@ -127,7 +127,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
 /* ---------- Fields ---------- */
 
 const fieldStyle =
-  "h-9 w-full rounded-surface border border-control bg-field text-sm text-ink outline-none transition-colors placeholder:text-soft hover:border-soft focus:border-blue focus:ring-1 focus:ring-blue disabled:opacity-45 pointer-coarse:h-11 pointer-coarse:text-base";
+  "h-9 w-full rounded-surface border border-control bg-field text-sm text-ink outline-none transition-colors placeholder:text-soft hover:border-soft focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-45 pointer-coarse:h-11 pointer-coarse:text-base";
 
 interface NumberFieldProps {
   label: string;

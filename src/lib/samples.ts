@@ -1,7 +1,9 @@
-// Sample logos for fictional brands. Text is outlined, so they render the same everywhere.
+import { BRAND_NAME, BRAND_SVG } from "./brand";
+
+// Sample logos with outlined text so they render the same everywhere.
 // Each one is turned into a real transparent PNG and loaded like any uploaded file.
 
-export type SampleId = "skerry" | "moraine" | "sail" | "loaf";
+export type SampleId = "retacchi" | "skerry" | "moraine" | "sail" | "loaf";
 
 export interface Sample {
   id: SampleId;
@@ -13,6 +15,13 @@ export interface Sample {
 }
 
 export const SAMPLES: Sample[] = [
+  {
+    id: "retacchi",
+    name: BRAND_NAME,
+    file: "retacchi-logo.png",
+    width: 1200,
+    svg: BRAND_SVG,
+  },
   {
     id: "skerry",
     name: "Skerry",

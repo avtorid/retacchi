@@ -27,19 +27,28 @@ export function useElementSize<T extends HTMLElement>(): [RefObject<T | null>, {
 /* ---------- Theme ---------- */
 
 export type Theme = "light" | "graphite";
-const THEME_KEY = "opm-theme";
+const THEME_KEY = "retacchi-theme";
+// Preserve existing visitors' theme when migrating from the previous site name.
+const LEGACY_THEME_KEY = "opm-theme";
 
 export function useTheme(): [Theme, (theme: Theme) => void] {
-  const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === "graphite" ? "graphite" : "light",
-  );
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (document.documentElement.dataset.theme === "graphite") return "graphite";
+    try {
+      if ((localStorage.getItem(THEME_KEY) ?? localStorage.getItem(LEGACY_THEME_KEY)) === "graphite") return "graphite";
+    } catch {
+      // Private windows can block storage. The default theme still works.
+    }
+    return "light";
+  });
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "graphite" ? "#2E3440" : "#FFFFFF");
+      ?.setAttribute("content", theme === "graphite" ? "#211B20" : "#FBFDFC");
     try {
       localStorage.setItem(THEME_KEY, theme);
+      if (localStorage.getItem(LEGACY_THEME_KEY) !== null) localStorage.removeItem(LEGACY_THEME_KEY);
     } catch {
       // Private windows can block storage. The switch still works for this visit.
     }

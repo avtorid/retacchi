@@ -118,8 +118,8 @@ export function GradientBar({ stops, active, canAdd, canRemove, onSelect, onMove
             onFocus={() => onSelect(s.id)}
             onKeyDown={(e) => onKeyDown(e, s)}
             className={cn(
-              "absolute -top-1 -bottom-1 w-[14px] -translate-x-1/2 cursor-ew-resize rounded-surface border-2 border-white outline outline-black/40 before:absolute before:-inset-x-2 before:-inset-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue",
-              s.id === active && "z-10 outline-2 outline-offset-0 outline-blue",
+              "absolute -top-1 -bottom-1 w-[14px] -translate-x-1/2 cursor-ew-resize rounded-surface border-2 border-white outline outline-black/40 before:absolute before:-inset-x-2 before:-inset-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+              s.id === active && "z-10 outline-2 outline-offset-0 outline-accent",
             )}
             style={{ left: `${s.pos}%`, backgroundColor: s.color }}
           />
@@ -221,7 +221,7 @@ export function GradientDirection({ gradient: g, onChange }: DirectionProps) {
               aria-label={`${label}, ${angle} degrees`}
               aria-pressed={g.angle % 360 === angle}
               onClick={() => onChange({ angle })}
-              className="flex h-8 items-center justify-center rounded-surface border border-control text-soft transition-colors hover:border-soft hover:text-ink aria-pressed:border-blue aria-pressed:bg-tint aria-pressed:text-blue-strong pointer-coarse:h-11"
+              className="flex h-8 items-center justify-center rounded-surface border border-control text-soft transition-colors hover:border-soft hover:text-ink aria-pressed:border-accent aria-pressed:bg-tint aria-pressed:text-accent-strong pointer-coarse:h-11"
             >
               <Icon size={16} aria-hidden />
             </button>

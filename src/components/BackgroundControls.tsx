@@ -74,7 +74,7 @@ function Swatches({ label, colors, current, onPick }: SwatchesProps) {
             style={{ backgroundColor: hex }}
             className={cn(
               "h-6 rounded-surface border border-ink/20 transition-transform hover:scale-110 pointer-coarse:h-9",
-              hex === current && "ring-2 ring-blue ring-offset-1 ring-offset-canvas",
+              hex === current && "ring-2 ring-accent ring-offset-1 ring-offset-canvas",
             )}
           />
         ))}
@@ -240,7 +240,7 @@ export function BackgroundControls({ settings, logo, activeStop, onActiveStop, o
                       style={{ backgroundColor: s.color }}
                       className={cn(
                         "size-9 shrink-0 rounded-surface border border-ink/20 pointer-coarse:size-11",
-                        s.id === active.id && "ring-2 ring-blue ring-offset-1 ring-offset-canvas",
+                        s.id === active.id && "ring-2 ring-accent ring-offset-1 ring-offset-canvas",
                       )}
                     />
                     <ColorField
@@ -313,7 +313,7 @@ export function BackgroundControls({ settings, logo, activeStop, onActiveStop, o
                     aria-label="Pick a color from the screen"
                     title="Pick a color from the screen"
                     onClick={() => void pickFromScreen(setColor)}
-                    className="flex size-9 shrink-0 items-center justify-center rounded-button border border-control text-soft transition-colors hover:border-blue hover:text-blue pointer-coarse:size-11"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-button border border-control text-soft transition-colors hover:border-accent hover:text-accent pointer-coarse:size-11"
                   >
                     <Pipette size={16} aria-hidden />
                   </button>

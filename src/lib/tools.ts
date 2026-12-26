@@ -44,8 +44,8 @@ export const TOOL_GROUPS: { title: string; tools: Tool[] }[] = [
         name: "Logo Background Adder",
         intro: "Put a solid color or gradient behind a transparent PNG logo, then download the result.",
         summary: "Solid color or gradient behind a logo",
-        sample: "skerry",
-        preset: () => ({}),
+        sample: "retacchi",
+        preset: () => ({ solid: "#211B20" }),
       },
       {
         slug: "gradient-logo-background",
